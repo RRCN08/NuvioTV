@@ -1,8 +1,8 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 40e9bf1f7..406cde2a7 100644
+index 6c6d0da..4b9a99f 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -180,7 +180,7 @@ android {
+@@ -179,7 +179,7 @@ android {
          buildConfigField("String", "SENTRY_DSN", buildConfigString(sentryDsn))
  
          // In-app updater (GitHub Releases)
@@ -12,7 +12,7 @@ index 40e9bf1f7..406cde2a7 100644
      }
  
 diff --git a/app/src/main/java/com/nuvio/tv/data/mapper/MetadataFieldMappers.kt b/app/src/main/java/com/nuvio/tv/data/mapper/MetadataFieldMappers.kt
-index 5054f8e00..08e519c84 100644
+index 96a109b..3c46525 100644
 --- a/app/src/main/java/com/nuvio/tv/data/mapper/MetadataFieldMappers.kt
 +++ b/app/src/main/java/com/nuvio/tv/data/mapper/MetadataFieldMappers.kt
 @@ -43,7 +43,8 @@ internal fun mapPeople(
@@ -26,7 +26,7 @@ index 5054f8e00..08e519c84 100644
      }
  }
 diff --git a/app/src/main/java/com/nuvio/tv/data/remote/api/AddonApi.kt b/app/src/main/java/com/nuvio/tv/data/remote/api/AddonApi.kt
-index ea3430a49..db8d7d304 100644
+index ea3430a..db8d7d3 100644
 --- a/app/src/main/java/com/nuvio/tv/data/remote/api/AddonApi.kt
 +++ b/app/src/main/java/com/nuvio/tv/data/remote/api/AddonApi.kt
 @@ -1,6 +1,7 @@
@@ -49,7 +49,7 @@ index ea3430a49..db8d7d304 100644
  
 diff --git a/app/src/main/java/com/nuvio/tv/data/remote/dto/AddonPersonResponseDto.kt b/app/src/main/java/com/nuvio/tv/data/remote/dto/AddonPersonResponseDto.kt
 new file mode 100644
-index 000000000..487109dc8
+index 0000000..487109d
 --- /dev/null
 +++ b/app/src/main/java/com/nuvio/tv/data/remote/dto/AddonPersonResponseDto.kt
 @@ -0,0 +1,19 @@
@@ -73,7 +73,7 @@ index 000000000..487109dc8
 +    @Json(name = "scenes") val scenes: List<MetaPreviewDto?> = emptyList()
 +)
 diff --git a/app/src/main/java/com/nuvio/tv/data/remote/dto/MetaResponseDto.kt b/app/src/main/java/com/nuvio/tv/data/remote/dto/MetaResponseDto.kt
-index 6521d8f7f..14e44dec3 100644
+index 6521d8f..14e44de 100644
 --- a/app/src/main/java/com/nuvio/tv/data/remote/dto/MetaResponseDto.kt
 +++ b/app/src/main/java/com/nuvio/tv/data/remote/dto/MetaResponseDto.kt
 @@ -75,6 +75,7 @@ data class AppExtrasDto(
@@ -85,7 +85,7 @@ index 6521d8f7f..14e44dec3 100644
      @Json(name = "character") val character: String? = null,
      @Json(name = "photo") val photo: String? = null,
 diff --git a/app/src/main/java/com/nuvio/tv/domain/model/Meta.kt b/app/src/main/java/com/nuvio/tv/domain/model/Meta.kt
-index be79396c9..11fd33fd7 100644
+index aa3dc34..cd80ae4 100644
 --- a/app/src/main/java/com/nuvio/tv/domain/model/Meta.kt
 +++ b/app/src/main/java/com/nuvio/tv/domain/model/Meta.kt
 @@ -207,8 +207,12 @@ data class MetaCastMember(
@@ -104,7 +104,7 @@ index be79396c9..11fd33fd7 100644
  @Immutable
  data class MetaCompany(
 diff --git a/app/src/main/java/com/nuvio/tv/ui/navigation/DetailChildHost.kt b/app/src/main/java/com/nuvio/tv/ui/navigation/DetailChildHost.kt
-index 3f51e6968..99b6aaff0 100644
+index 3f51e69..99b6aaf 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/navigation/DetailChildHost.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/navigation/DetailChildHost.kt
 @@ -285,7 +285,7 @@ private fun NavBackStackEntry.toSavedChildRoute(): String? {
@@ -117,7 +117,7 @@ index 3f51e6968..99b6aaff0 100644
              Screen.CastDetail.createRoute(
                  personId = personId,
 diff --git a/app/src/main/java/com/nuvio/tv/ui/navigation/Screen.kt b/app/src/main/java/com/nuvio/tv/ui/navigation/Screen.kt
-index 9ed4a732e..cf46ff910 100644
+index 9ed4a73..cf46ff9 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/navigation/Screen.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/navigation/Screen.kt
 @@ -227,12 +227,18 @@ sealed class Screen(val route: String) {
@@ -142,7 +142,7 @@ index 9ed4a732e..cf46ff910 100644
  
      data object TmdbEntityBrowse : Screen(
 diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailScreen.kt b/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailScreen.kt
-index 592381dfb..07439a390 100644
+index 592381d..07439a3 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailScreen.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailScreen.kt
 @@ -92,6 +92,7 @@ import coil3.request.ImageRequest
@@ -294,7 +294,7 @@ index 592381dfb..07439a390 100644
                          onRestoreFocusHandled()
                          restorePending = false
 diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailViewModel.kt b/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailViewModel.kt
-index e58d0c33c..f35edc037 100644
+index e58d0c3..f35edc0 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailViewModel.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailViewModel.kt
 @@ -8,6 +8,11 @@ import com.nuvio.tv.R
@@ -446,10 +446,10 @@ index e58d0c33c..f35edc037 100644
 +    }
  }
 diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/detail/CastSection.kt b/app/src/main/java/com/nuvio/tv/ui/screens/detail/CastSection.kt
-index 7d936e8dd..1a221832e 100644
+index 4f9ee7f..c96792d 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/screens/detail/CastSection.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/screens/detail/CastSection.kt
-@@ -85,7 +85,7 @@ fun CastSection(
+@@ -86,7 +86,7 @@ fun CastSection(
      upFocusRequester: FocusRequester? = null,
      downFocusRequester: FocusRequester? = null,
      sectionFocusRequester: FocusRequester? = null,
@@ -457,7 +457,7 @@ index 7d936e8dd..1a221832e 100644
 +    restorePersonId: String? = null,
      restoreFocusToken: Int = 0,
      blockDefaultRestore: Boolean = false,
-     lastFocusedPersonKey: String? = null,
+     lastFocusedPersonKey: () -> String? = { null },
 @@ -120,10 +120,10 @@ fun CastSection(
      LaunchedEffect(cast, leadingCast) {
          val validKeys = buildSet {
@@ -571,10 +571,10 @@ index 7d936e8dd..1a221832e 100644
      if (!known) return firstItemFocusRequester
      return itemFocusRequesters.getOrPut(key) { FocusRequester() }
 diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsScreen.kt b/app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsScreen.kt
-index 5d95c0fb3..8ac92fb16 100644
+index b1c46d7..bd0586c 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsScreen.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsScreen.kt
-@@ -443,7 +443,7 @@ fun MetaDetailsScreen(
+@@ -481,7 +481,7 @@ fun MetaDetailsScreen(
      playOnLoadManually: Boolean = false,
      onBackPress: () -> Unit,
      onReturnFocusConsumed: () -> Unit = {},
@@ -583,7 +583,7 @@ index 5d95c0fb3..8ac92fb16 100644
      onNavigateToTmdbEntityBrowse: (entityKind: String, entityId: Int, entityName: String, sourceType: String) -> Unit = { _, _, _, _ -> },
      onNavigateToDetail: (itemId: String, itemType: String, addonBaseUrl: String?) -> Unit = { _, _, _ -> },
      onPlayClick: (
-@@ -1420,7 +1420,7 @@ private fun MetaDetailsContent(
+@@ -1486,7 +1486,7 @@ private fun MetaDetailsContent(
      restorePlayFocusAfterTrailerBackToken: Int,
      restoreSharedTrailerFocusToken: Int,
      onSharedTrailerFocusRestored: () -> Unit,
@@ -592,7 +592,7 @@ index 5d95c0fb3..8ac92fb16 100644
      onNavigateToTmdbEntityBrowse: (entityKind: String, entityId: Int, entityName: String, sourceType: String) -> Unit = { _, _, _, _ -> },
      onNavigateToDetail: (itemId: String, itemType: String, addonBaseUrl: String?) -> Unit = { _, _, _ -> },
      onPosterLongPress: (MetaPreview) -> Unit = {}
-@@ -1502,7 +1502,7 @@ private fun MetaDetailsContent(
+@@ -1572,7 +1572,7 @@ private fun MetaDetailsContent(
      val productionSectionFocusRequester = remember { FocusRequester() }
      var pendingRestoreType by rememberSaveable { mutableStateOf<RestoreTarget?>(null) }
      var pendingRestoreEpisodeId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -601,7 +601,7 @@ index 5d95c0fb3..8ac92fb16 100644
      var pendingRestoreMoreLikeItemId by rememberSaveable { mutableStateOf<String?>(null) }
      var pendingRestoreCollectionItemId by rememberSaveable { mutableStateOf<String?>(null) }
      var pendingRestoreCompanyId by rememberSaveable { mutableStateOf<Int?>(null) }
-@@ -1776,7 +1776,7 @@ private fun MetaDetailsContent(
+@@ -1872,7 +1872,7 @@ private fun MetaDetailsContent(
          pendingRestoreCompanyId = null
      }
  
@@ -610,7 +610,7 @@ index 5d95c0fb3..8ac92fb16 100644
          capturePageScroll()
          restoreOnNextResume = lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
          restoreFocusToken = 0
-@@ -3067,7 +3067,7 @@ private fun MetaDetailsContent(
+@@ -3145,7 +3145,7 @@ private fun MetaDetailsContent(
                                      },
                                      windowResetKey = meta.id,
                                      onCastMemberClick = { member ->
