@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 6c6d0da..4b9a99f 100644
+index 6c6d0da4fedb3729a18740d9e0b51be55f98cf0e..4b9a99fe3efc2bae4d32cd6b07db66754479ed57 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
 @@ -179,7 +179,7 @@ android {
@@ -12,7 +12,7 @@ index 6c6d0da..4b9a99f 100644
      }
  
 diff --git a/app/src/main/java/com/nuvio/tv/data/mapper/MetadataFieldMappers.kt b/app/src/main/java/com/nuvio/tv/data/mapper/MetadataFieldMappers.kt
-index 96a109b..3c46525 100644
+index 96a109bde3ac0f8086a9ba6dfde384c8aceca9dc..3c465252cf06c135834fedf0ac751444904441e6 100644
 --- a/app/src/main/java/com/nuvio/tv/data/mapper/MetadataFieldMappers.kt
 +++ b/app/src/main/java/com/nuvio/tv/data/mapper/MetadataFieldMappers.kt
 @@ -43,7 +43,8 @@ internal fun mapPeople(
@@ -26,7 +26,7 @@ index 96a109b..3c46525 100644
      }
  }
 diff --git a/app/src/main/java/com/nuvio/tv/data/remote/api/AddonApi.kt b/app/src/main/java/com/nuvio/tv/data/remote/api/AddonApi.kt
-index ea3430a..db8d7d3 100644
+index ea3430a497d6586a6061a9f6fb72c04b00f90ed4..db8d7d304fa1aa1f6747f48684e63535ad9303fa 100644
 --- a/app/src/main/java/com/nuvio/tv/data/remote/api/AddonApi.kt
 +++ b/app/src/main/java/com/nuvio/tv/data/remote/api/AddonApi.kt
 @@ -1,6 +1,7 @@
@@ -49,7 +49,7 @@ index ea3430a..db8d7d3 100644
  
 diff --git a/app/src/main/java/com/nuvio/tv/data/remote/dto/AddonPersonResponseDto.kt b/app/src/main/java/com/nuvio/tv/data/remote/dto/AddonPersonResponseDto.kt
 new file mode 100644
-index 0000000..487109d
+index 0000000000000000000000000000000000000000..487109dc8fc7fbce12f335d542178299d2ed76c8
 --- /dev/null
 +++ b/app/src/main/java/com/nuvio/tv/data/remote/dto/AddonPersonResponseDto.kt
 @@ -0,0 +1,19 @@
@@ -73,7 +73,7 @@ index 0000000..487109d
 +    @Json(name = "scenes") val scenes: List<MetaPreviewDto?> = emptyList()
 +)
 diff --git a/app/src/main/java/com/nuvio/tv/data/remote/dto/MetaResponseDto.kt b/app/src/main/java/com/nuvio/tv/data/remote/dto/MetaResponseDto.kt
-index 6521d8f..14e44de 100644
+index 6521d8f7f887f668472ae9cd666164592b7527d8..14e44dec341af9417211e0e42e83f2cb0efe3dec 100644
 --- a/app/src/main/java/com/nuvio/tv/data/remote/dto/MetaResponseDto.kt
 +++ b/app/src/main/java/com/nuvio/tv/data/remote/dto/MetaResponseDto.kt
 @@ -75,6 +75,7 @@ data class AppExtrasDto(
@@ -85,7 +85,7 @@ index 6521d8f..14e44de 100644
      @Json(name = "character") val character: String? = null,
      @Json(name = "photo") val photo: String? = null,
 diff --git a/app/src/main/java/com/nuvio/tv/domain/model/Meta.kt b/app/src/main/java/com/nuvio/tv/domain/model/Meta.kt
-index aa3dc34..cd80ae4 100644
+index aa3dc344eda814add293ce804c8d9f74fe64f3cd..cd80ae49065cf76e635580bc24a6c1b964d5fcf2 100644
 --- a/app/src/main/java/com/nuvio/tv/domain/model/Meta.kt
 +++ b/app/src/main/java/com/nuvio/tv/domain/model/Meta.kt
 @@ -207,8 +207,12 @@ data class MetaCastMember(
@@ -104,7 +104,7 @@ index aa3dc34..cd80ae4 100644
  @Immutable
  data class MetaCompany(
 diff --git a/app/src/main/java/com/nuvio/tv/ui/navigation/DetailChildHost.kt b/app/src/main/java/com/nuvio/tv/ui/navigation/DetailChildHost.kt
-index 3f51e69..99b6aaf 100644
+index 3f51e6968c77c1066a44ec3757d2da7c12d7506a..99b6aaff0721c6aaa46e3dda1960c7fbed905fa2 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/navigation/DetailChildHost.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/navigation/DetailChildHost.kt
 @@ -285,7 +285,7 @@ private fun NavBackStackEntry.toSavedChildRoute(): String? {
@@ -117,7 +117,7 @@ index 3f51e69..99b6aaf 100644
              Screen.CastDetail.createRoute(
                  personId = personId,
 diff --git a/app/src/main/java/com/nuvio/tv/ui/navigation/Screen.kt b/app/src/main/java/com/nuvio/tv/ui/navigation/Screen.kt
-index 9ed4a73..cf46ff9 100644
+index 9ed4a732e419b375d0f05cdf2c39c2000bca2271..cf46ff91036dba1fb79bb264f9768a6d8e08ae10 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/navigation/Screen.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/navigation/Screen.kt
 @@ -227,12 +227,18 @@ sealed class Screen(val route: String) {
@@ -142,7 +142,7 @@ index 9ed4a73..cf46ff9 100644
  
      data object TmdbEntityBrowse : Screen(
 diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailScreen.kt b/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailScreen.kt
-index 592381d..07439a3 100644
+index 592381dfb648f3d189d88a75654ca2320ad26da0..07439a390ed2180fe9fb36986e18519dca74e763 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailScreen.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailScreen.kt
 @@ -92,6 +92,7 @@ import coil3.request.ImageRequest
@@ -294,7 +294,7 @@ index 592381d..07439a3 100644
                          onRestoreFocusHandled()
                          restorePending = false
 diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailViewModel.kt b/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailViewModel.kt
-index e58d0c3..f35edc0 100644
+index e58d0c33c5811250e7b3f092275b66e987c64e31..f35edc037a287ae976d2418dd4c9f50ec7b144d0 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailViewModel.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/screens/cast/CastDetailViewModel.kt
 @@ -8,6 +8,11 @@ import com.nuvio.tv.R
@@ -446,7 +446,7 @@ index e58d0c3..f35edc0 100644
 +    }
  }
 diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/detail/CastSection.kt b/app/src/main/java/com/nuvio/tv/ui/screens/detail/CastSection.kt
-index 4f9ee7f..c96792d 100644
+index 4f9ee7f9e1a5c98df14ed77178fc16b3f5244eaa..c96792d26316e714dd15b2657ba644a3535da4f2 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/screens/detail/CastSection.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/screens/detail/CastSection.kt
 @@ -86,7 +86,7 @@ fun CastSection(
@@ -571,7 +571,7 @@ index 4f9ee7f..c96792d 100644
      if (!known) return firstItemFocusRequester
      return itemFocusRequesters.getOrPut(key) { FocusRequester() }
 diff --git a/app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsScreen.kt b/app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsScreen.kt
-index b1c46d7..bd0586c 100644
+index b1c46d7068888f799dbe300eae3df66f954dc970..bd0586c4f47c1e0dfe38b86093616f99b2a25ccd 100644
 --- a/app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsScreen.kt
 +++ b/app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsScreen.kt
 @@ -481,7 +481,7 @@ fun MetaDetailsScreen(
